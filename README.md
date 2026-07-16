@@ -1,58 +1,318 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+<div align="center">
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+# 🥥 Sistem Informasi Penjualan & Pembelian Kelapa Kopyor
 
-## About Laravel
+Aplikasi manajemen penjualan dan pembelian kelapa kopyor berbasis web, dengan dukungan metode pembayaran **tunai** dan **tempo**, dibangun menggunakan **Laravel**.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+![PHP](https://img.shields.io/badge/PHP-8.2%2B-777BB4?style=flat-square&logo=php&logoColor=white)
+![Laravel](https://img.shields.io/badge/Laravel-13-FF2D20?style=flat-square&logo=laravel&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-8.0-4479A1?style=flat-square&logo=mysql&logoColor=white)
+![Bootstrap](https://img.shields.io/badge/Bootstrap-5.3-7952B3?style=flat-square&logo=bootstrap&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+</div>
 
-## Learning Laravel
+---
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## 📖 Tentang Proyek
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+**Pengepul AHM** masih mengelola pencatatan penjualan dan pembelian kelapa kopyor secara manual,
+sehingga rawan kesalahan pencatatan, sulit memantau piutang/hutang, dan lambat dalam pembuatan laporan.
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+Aplikasi ini dibangun untuk membantu:
 
-## Agentic Development
+- 📦 Mengelola data produk, stok, pelanggan, dan pemasok
+- 🧾 Mencatat transaksi penjualan & pembelian secara terstruktur
+- 💵 Mendukung dua metode pembayaran: **tunai** dan **tempo**
+- 📊 Memantau **piutang** (dari pelanggan) dan **hutang** (ke pemasok) secara real-time
+- ✅ Melacak status pelunasan setiap transaksi secara otomatis
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+---
 
-```bash
-composer require laravel/boost --dev
+## ✨ Fitur Utama
 
-php artisan boost:install
+| Modul | Deskripsi |
+|---|---|
+| 🔐 **Autentikasi** | Login dengan dua level akses: `admin` dan `karyawan` |
+| 🏠 **Dashboard** | Ringkasan jumlah produk, pelanggan, pemasok, transaksi, total piutang & hutang |
+| 🥥 **Produk** | CRUD data produk kelapa kopyor beserta harga satuan & stok |
+| 🧑‍🤝‍🧑 **Pelanggan** | CRUD data pelanggan |
+| 🚚 **Pemasok** | CRUD data pemasok/tengkulak |
+| 🛒 **Penjualan** | Transaksi multi-item, stok otomatis berkurang, total otomatis dihitung |
+| 📥 **Pembelian** | Transaksi multi-item, stok otomatis bertambah, total otomatis dihitung |
+| 💳 **Pembayaran** | Pencatatan pelunasan piutang/hutang atas transaksi tempo, status otomatis berubah menjadi *lunas* |
+
+---
+
+## 🖼️ Tampilan Aplikasi
+
+<div align="center">
+
+| Login | Dashboard |
+|:---:|:---:|
+| Image Pending | Image Pending |
+
+| Transaksi Penjualan | Data Produk |
+|:---:|:---:|
+| Image Pending | Image Pending |
+
+</div>
+
+
+---
+
+## 🧱 Struktur Basis Data
+
+Basis data terdiri dari **9 tabel** utama:
+
+```
+users               → data pengguna sistem (admin/karyawan)
+pelanggan           → data pelanggan pembeli kelapa kopyor
+pemasok             → data pemasok/tengkulak
+produk              → daftar produk & stok
+transaksi_penjualan → header transaksi penjualan
+detail_penjualan    → rincian item per transaksi penjualan
+transaksi_pembelian → header transaksi pembelian
+detail_pembelian    → rincian item per transaksi pembelian
+pembayaran          → riwayat pelunasan piutang/hutang (tempo)
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+<details>
+<summary><b>📋 Lihat detail skema tabel</b></summary>
 
-## Contributing
+**users**
+| Field | Type | Keterangan |
+|---|---|---|
+| id_user | INT (PK) | Auto increment |
+| nama_user | VARCHAR(100) | Nama lengkap pengguna |
+| username | VARCHAR(50) | Unik |
+| password | VARCHAR(225) | Terenkripsi (hashed) |
+| level | ENUM | `admin` / `karyawan` |
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+**pelanggan**
+| Field | Type | Keterangan |
+|---|---|---|
+| id_pelanggan | INT (PK) | Auto increment |
+| nama_pelanggan | VARCHAR(100) | |
+| alamat | TEXT | |
+| no_telepon | VARCHAR(20) | |
 
-## Code of Conduct
+**pemasok**
+| Field | Type | Keterangan |
+|---|---|---|
+| id_pemasok | INT (PK) | Auto increment |
+| nama_pemasok | VARCHAR(100) | |
+| alamat | TEXT | |
+| no_telepon | VARCHAR(20) | |
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+**produk**
+| Field | Type | Keterangan |
+|---|---|---|
+| id_produk | INT (PK) | Auto increment |
+| nama_produk | VARCHAR(100) | |
+| harga_satuan | DECIMAL | Harga per buah |
+| stok | INT | Jumlah stok tersedia |
 
-## Security Vulnerabilities
+**transaksi_penjualan**
+| Field | Type | Keterangan |
+|---|---|---|
+| id_penjualan | INT (PK) | Auto increment |
+| id_user | INT (FK) | → users |
+| id_pelanggan | INT (FK) | → pelanggan |
+| tanggal_penjualan | DATE | |
+| total | DECIMAL | Total nilai transaksi |
+| jenis_pembayaran | ENUM | `tunai` / `tempo` |
+| status_pembayaran | ENUM | `lunas` / `belum` |
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+**detail_penjualan**
+| Field | Type | Keterangan |
+|---|---|---|
+| id_detail_penjualan | INT (PK) | Auto increment |
+| id_penjualan | INT (FK) | → transaksi_penjualan |
+| id_produk | INT (FK) | → produk |
+| jumlah | INT | |
+| subtotal | DECIMAL | |
 
-## License
+**transaksi_pembelian**
+| Field | Type | Keterangan |
+|---|---|---|
+| id_pembelian | INT (PK) | Auto increment |
+| id_user | INT (FK) | → users |
+| id_pemasok | INT (FK) | → pemasok |
+| tanggal_pembelian | DATE | |
+| total | DECIMAL | |
+| jenis_pembayaran | ENUM | `tunai` / `tempo` |
+| status_pembayaran | ENUM | `lunas` / `belum` |
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+**detail_pembelian**
+| Field | Type | Keterangan |
+|---|---|---|
+| id_detail_pembelian | INT (PK) | Auto increment |
+| id_pembelian | INT (FK) | → transaksi_pembelian |
+| id_produk | INT (FK) | → produk |
+| jumlah | INT | |
+| subtotal | DECIMAL | |
+
+**pembayaran**
+| Field | Type | Keterangan |
+|---|---|---|
+| id_pembayaran | INT (PK) | Auto increment |
+| id_transaksi | INT | ID transaksi terkait |
+| jenis_transaksi | ENUM | `penjualan` / `pembelian` |
+| tanggal_pembayaran | DATE | |
+| jumlah_bayar | DECIMAL | |
+| sisa_pembayaran | DECIMAL | |
+
+</details>
+
+---
+
+## 🛠️ Teknologi yang Digunakan
+
+- **Framework:** Laravel 13
+- **Bahasa:** PHP 8.2+
+- **Database:** MySQL
+- **Frontend:** Blade Template + Bootstrap 5 (CDN)
+- **Autentikasi:** Laravel Auth (custom, berbasis `username`)
+
+---
+
+## 🚀 Instalasi & Menjalankan Proyek
+
+### Prasyarat
+
+- PHP >= 8.2
+- Composer
+- MySQL / MariaDB
+- Node.js 
+
+### Langkah-langkah
+
+```bash
+# 1. Clone repository
+git clone https://github.com/AkunRusak/Project43-Laravel.git
+cd Project43-Laravel
+
+# 2. Install dependency
+composer install
+
+# 3. Salin file environment
+cp .env.example .env
+
+# 4. Generate application key
+php artisan key:generate
+```
+
+Buat database terlebih dahulu:
+
+```sql
+CREATE DATABASE sistem_ahm;
+```
+
+Sesuaikan koneksi database pada file `.env`:
+
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=sistem_ahm
+DB_USERNAME=root
+DB_PASSWORD=
+SESSION_DRIVER=database
+CACHE_STORE=database
+QUEUE_CONNECTION=database
+```
+
+Buat tabel session (dibutuhkan karena `SESSION_DRIVER=database`):
+
+```bash
+php artisan session:table
+```
+
+Jalankan migrasi & seeder:
+
+```bash
+php artisan migrate --seed
+```
+
+Jalankan server lokal:
+
+```bash
+php artisan serve
+```
+
+Buka browser ke **http://127.0.0.1:8000** 🎉
+
+---
+
+## 🔑 Akun Default
+
+| Role | Username | Password |
+|---|---|---|
+| Admin | `admin` | `admin123` |
+| Karyawan | `karyawan` | `karyawan123` |
+
+> ⚠️ Jangan lupa ganti password default sebelum digunakan di lingkungan produksi.
+
+---
+
+## 📂 Struktur Direktori (Ringkas)
+
+```
+sistem-ahm/
+├── app/
+│   ├── Http/Controllers/     # Logika bisnis tiap modul
+│   └── Models/                # Eloquent model tiap tabel
+├── database/
+│   ├── migrations/            # Skema database
+│   ├── seeders/                # Data awal (user default)
+│   └── schema.sql              # Alternatif skema (import manual via phpMyAdmin)
+├── resources/views/
+│   ├── layouts/                # Layout utama (sidebar + navbar)
+│   ├── auth/                   # Halaman login
+│   ├── dashboard/
+│   ├── produk/
+│   ├── pelanggan/
+│   ├── pemasok/
+│   ├── penjualan/
+│   ├── pembelian/
+│   └── pembayaran/
+└── routes/web.php             # Semua route aplikasi
+```
+
+---
+
+## 🗺️ Alur Penggunaan
+
+1. **Login** menggunakan akun admin/karyawan
+2. Tambahkan data **Produk**, **Pelanggan**, dan **Pemasok** terlebih dahulu
+3. Buat transaksi **Penjualan** atau **Pembelian** — pilih produk & jumlahnya, stok dan total dihitung otomatis
+4. Jika metode pembayaran **tempo**, transaksi berstatus *belum lunas*
+5. Catat pelunasan melalui menu **Pembayaran** — status transaksi otomatis berubah menjadi *lunas* saat sisa mencapai 0
+6. Pantau ringkasan piutang & hutang melalui **Dashboard**
+
+---
+
+## 🧭 Roadmap
+
+- [ ] Export laporan penjualan & pembelian ke Excel/PDF
+- [ ] Grafik tren penjualan bulanan
+- [ ] Manajemen data user (tambah/ubah/hapus karyawan) untuk admin
+- [ ] Notifikasi jatuh tempo pembayaran
+
+---
+
+## 🤝 Kontribusi
+
+Proyek ini dibuat untuk keperluan Tugas Akhir, namun saran dan masukan tetap terbuka.
+Silakan buat *issue* atau *pull request* jika ingin berkontribusi.
+
+---
+
+## 📄 Lisensi
+
+Proyek ini dikembangkan untuk keperluan akademik/Tugas Akhir. Bebas digunakan dan dimodifikasi
+untuk pembelajaran, dengan tetap mencantumkan atribusi.
+
+---
